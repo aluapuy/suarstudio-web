@@ -24,7 +24,10 @@
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-alabaster text-charcoal font-sans antialiased;
+    @apply bg-alabaster text-charcoal font-sans antialiased selection:bg-brass/25 selection:text-obsidian;
+  }
+  p {
+    text-wrap: pretty;
   }
   h1, h2, h3 {
     @apply font-serif font-normal tracking-tight;

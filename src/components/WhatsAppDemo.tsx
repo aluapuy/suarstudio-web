@@ -92,13 +92,13 @@ export default function WhatsAppDemo() {
               <p className="font-semibold text-sm leading-tight">
                 {t.demo.chatName}
               </p>
-              <p className="text-[11px] text-white/80 font-mono">
+              <p className="text-xs text-white/85 font-mono">
                 {t.demo.online}
               </p>
             </div>
           </div>
 
-          <span className="font-mono text-[10px] uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
+          <span className="font-mono text-xs uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full">
             {t.demo.sample}
           </span>
         </div>
@@ -112,7 +112,7 @@ export default function WhatsAppDemo() {
             {/* Verbatim Quotes with Timecodes */}
             {t.demo.quotes.map((q, i) => (
               <Received key={`quote-${i}`}>
-                <span className="inline-block font-mono text-[11px] font-bold text-terracotta bg-[#FDF5EE] border border-[#F3DEC9] rounded px-1.5 py-0.5 mb-1">
+                <span className="inline-block font-mono text-xs font-bold text-terracotta bg-[#FDF5EE] border border-[#F3DEC9] rounded px-1.5 py-1 mb-1">
                   {q.code}
                 </span>
                 <p className="font-serif italic text-sm text-charcoal leading-snug">

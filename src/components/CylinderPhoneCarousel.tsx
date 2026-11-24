@@ -144,7 +144,11 @@ export default function CylinderPhoneCarousel() {
 
   return (
     <div
-      className="relative w-full flex flex-col items-center select-none"
+      tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Preview klip video Suar Studio"
+      className="relative w-full flex flex-col items-center select-none rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass"
       onKeyDown={handleKeyDown}
     >
       {/* ── 3D Viewport with Perspective & Curved Cylinder Physics ── */}
@@ -173,7 +177,7 @@ export default function CylinderPhoneCarousel() {
               className="pointer-events-none absolute z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full bg-charcoal/90 border border-brass px-3.5 py-2 shadow-xl text-white"
             >
               <Hand className="w-4 h-4 text-brass shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[11px] font-bold text-white tracking-wide whitespace-nowrap">
+              <span className="font-mono text-xs font-bold text-white tracking-wide whitespace-nowrap">
                 {t.mockup.dragHint}
               </span>
             </motion.div>
@@ -278,7 +282,7 @@ export default function CylinderPhoneCarousel() {
                 }}
                 aria-label={`${t.mockup.goToPhone} ${i + 1}: ${p.category}`}
                 aria-current={i === normalizedIndex ? "true" : undefined}
-                className="min-h-8 px-1 flex items-center justify-center cursor-pointer"
+                className="min-h-11 px-1 flex items-center justify-center cursor-pointer"
               >
                 <span
                   className={`block h-2 rounded-full transition-all ${

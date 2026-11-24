@@ -52,7 +52,7 @@ export default function PainPoints() {
                 </span>
                 {comp.manual.tag}
               </span>
-              <span className="font-mono text-[11px] text-slate bg-sand px-2.5 py-0.5 rounded-full">
+              <span className="font-mono text-xs text-slate bg-sand px-2.5 py-1 rounded-full">
                 {comp.manual.status}
               </span>
             </div>
@@ -68,10 +68,10 @@ export default function PainPoints() {
           {/* Multi-Track NLE Timeline Visualizer */}
           <div className="relative rounded-2xl bg-alabaster border border-sand-border p-3.5 overflow-hidden">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[10px] font-bold text-slate">
+              <span className="font-mono text-xs font-bold text-slate">
                 {comp.manual.timelineLabel}
               </span>
-              <span className="font-mono text-[10px] font-bold text-terracotta">
+              <span className="font-mono text-xs font-bold text-terracotta">
                 01:14:22
               </span>
             </div>

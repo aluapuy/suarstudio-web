@@ -13,7 +13,7 @@ export default function Faq() {
     setOpenIndex((prev) => (prev === i ? null : i));
 
   return (
-    <Section>
+    <Section id="faq">
       <SectionEyebrow>{t.faq.eyebrow}</SectionEyebrow>
       <h2 className="font-serif text-3xl md:text-4xl text-obsidian">
         <Rich text={t.faq.heading} />

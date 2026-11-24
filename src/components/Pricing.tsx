@@ -88,7 +88,7 @@ export default function Pricing() {
                 <div className="mt-4">
                   {price.originalFormatted && (
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="font-serif text-slate/50 line-through text-base sm:text-lg decoration-terracotta/60 decoration-1">
+                      <span className="font-serif text-slate line-through text-base sm:text-lg decoration-terracotta/70 decoration-1">
                         {price.originalFormatted}
                       </span>
                       <span className="font-mono text-[10px] font-extrabold text-terracotta bg-[#FDF5EE] border border-[#F3DEC9] px-2 py-0.5 rounded-md uppercase tracking-wider">

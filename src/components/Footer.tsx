@@ -19,6 +19,13 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-sm text-white/80">
+          <a
+            href="#faq"
+            className="font-mono font-semibold text-white/80 hover:text-brass hover:underline min-h-11 inline-flex items-center px-1"
+          >
+            FAQ
+          </a>
+          <span className="text-white/30 hidden sm:inline">•</span>
           <div className="flex items-center gap-2">
             <span>WhatsApp:</span>
             <a
