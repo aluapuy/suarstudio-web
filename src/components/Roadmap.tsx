@@ -49,7 +49,7 @@ export default function Roadmap() {
               <p className="font-mono text-[11px] font-bold text-brass tracking-wider">
                 {item.badge}
               </p>
-              <h3 className="font-serif text-lg sm:text-xl text-white leading-snug">
+              <h3 className="font-serif text-lg sm:text-xl text-white leading-snug text-balance">
                 {item.title}
               </h3>
             </li>

@@ -79,13 +79,13 @@
 .hero-gradient-sweep-text {
   background: linear-gradient(
     110deg,
-    #8C5511 0%,
-    #B37418 20%,
-    #D99B26 40%,
-    #FFF6D1 50%,
-    #D99B26 60%,
-    #B37418 80%,
-    #8C5511 100%
+    #7A460A 0%,
+    #9E5E10 22%,
+    #C5861B 42%,
+    #E5B23A 50%,
+    #C5861B 58%,
+    #9E5E10 78%,
+    #7A460A 100%
   );
   background-size: 240% 100%;
   -webkit-background-clip: text;

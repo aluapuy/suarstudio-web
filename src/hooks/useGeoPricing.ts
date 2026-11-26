@@ -19,13 +19,12 @@ export interface GeoPricingState {
 }
 
 export function useGeoPricing(): GeoPricingState {
-  const [hasAdminOverride, setHasAdminOverride] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      return Boolean(params.get("geo") || params.get("country"));
-    }
-    return false;
-  });
+  const hasAdminOverride =
+    typeof window !== "undefined" &&
+    Boolean(
+      new URLSearchParams(window.location.search).get("geo") ||
+        new URLSearchParams(window.location.search).get("country")
+    );
 
   const [isDomestic, setIsDomestic] = useState<boolean>(() => {
     if (typeof window !== "undefined") {
@@ -53,12 +52,7 @@ export function useGeoPricing(): GeoPricingState {
     if (typeof window === "undefined") return;
 
     const params = new URLSearchParams(window.location.search);
-    const queryOverride = params.get("geo") || params.get("country");
-    if (queryOverride) {
-      const resolved = getGeoRegion(queryOverride);
-      setRegionState(resolved);
-      setIsDomestic(resolved === "ID");
-      setHasAdminOverride(true);
+    if (params.get("geo") || params.get("country")) {
       return;
     }
 

@@ -66,7 +66,7 @@ export default function PainPoints() {
           </div>
 
           {/* Multi-Track NLE Timeline Visualizer */}
-          <div className="relative rounded-2xl bg-alabaster border border-sand-border p-3.5 overflow-hidden">
+          <div className="relative pt-4 border-t border-sand-border/80 overflow-hidden">
             <div className="flex items-center justify-between mb-2">
               <span className="font-mono text-xs font-bold text-slate">
                 {comp.manual.timelineLabel}
@@ -169,7 +169,7 @@ export default function PainPoints() {
           </div>
 
           {/* Human + AI Verification Box */}
-          <div className="rounded-2xl bg-cypress-tint/70 border border-cypress/25 p-3.5 space-y-2">
+          <div className="pt-4 border-t border-cypress/20 space-y-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-charcoal">
               <Check className="w-4 h-4 text-cypress shrink-0" />
               <span>{comp.suarStandard.check1}</span>

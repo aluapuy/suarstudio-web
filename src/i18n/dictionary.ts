@@ -22,7 +22,7 @@ const id = {
     eyebrow: "Studio Pemuridan Digital · Dikurasi Manusia, Dipercepat AI",
     headline:
       "Mimbar Hari Minggu Selesai. Biarkan Pesannya *Terus Menjangkau Jiwa* Sepanjang Minggu.",
-    sub: "Suar Studio memadukan jiwa pelayanan dengan presisi AI untuk mengubah 1 khotbah Minggu menjadi klip harian siap unggah yang menjangkau hati jemaat lewat smartphone setiap hari. Bukan sekadar alat otomatis yang memotong ayat di luar konteks: setiap klip dirancang utuh untuk memantik obrolan Komsel hingga otomasi pelayanan gereja, 100% di bawah persetujuan gereja Anda.",
+    sub: "Suar Studio memadukan jiwa pelayanan dengan presisi AI untuk mengubah 1 khotbah Minggu menjadi klip harian dan pemantik obrolan Komsel siap unggah. Bukan pemotong ayat otomatis yang keluar konteks—setiap karya dikurasi utuh dan 100% di bawah persetujuan gereja Anda.",
     trustPills: [
       "Dikurasi Tim Manusia + Presisi AI",
       "100% Sesuai Kalimat Asli Pengkhotbah",
@@ -437,7 +437,7 @@ const en: Dict = {
     eyebrow: "Digital Discipleship Studio · Human-Stewarded, AI-Accelerated",
     headline:
       "Sunday's Sermon Has Ended. Let Its Truth *Speak to Hearts* All Week.",
-    sub: "Suar Studio pairs a heart for ministry with AI precision to turn 1 Sunday sermon into ready-to-post daily clips that reach your congregation's hearts on their smartphones every day. Never a generic automated tool that cuts verses out of context—every clip is thoughtfully crafted to spark Small Group conversations and power church automations, 100% under your church's approval.",
+    sub: "Suar Studio pairs a heart for ministry with AI precision to turn 1 Sunday sermon into ready-to-post daily clips and Small Group prompts. Never an automated bot cutting verses out of context—every clip is thoughtfully curated and 100% under your church's approval.",
     trustPills: [
       "Curated Human Team + AI Precision",
       "100% Verbatim to the Pulpit Message",

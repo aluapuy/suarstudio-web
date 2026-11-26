@@ -81,9 +81,16 @@ export default function Pricing() {
               )}
 
               <div>
-                <h3 className="font-serif text-2xl sm:text-3xl text-obsidian">
-                  {tier.name}
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-obsidian">
+                    {tier.name}
+                  </h3>
+                  {key === "family" && (
+                    <span className="font-mono text-xs font-semibold text-terracotta bg-[#FDF5EE] border border-[#F3DEC9] px-2.5 py-0.5 rounded-md">
+                      Waitlist
+                    </span>
+                  )}
+                </div>
 
                 <div className="mt-4">
                   {price.originalFormatted && (
@@ -137,7 +144,7 @@ export default function Pricing() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  variant={isPopular ? "primary" : "secondary"}
+                  variant="secondary"
                   className="w-full"
                 >
                   {tier.cta || t.pricing.cta}
