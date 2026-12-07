@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Hand } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hand, Volume2, VolumeX } from "lucide-react";
 import { useLang } from "../i18n/LangContext";
 
 export default function CylinderPhoneCarousel() {
@@ -8,10 +8,11 @@ export default function CylinderPhoneCarousel() {
   const phoneList = t.mockup.phoneList;
   const count = phoneList.length;
 
-  // Start with index 1 (Sunday Service Pastor Hero) front-and-center, flanked by Youth on left & Kids on right
+  // Start with index 1 (Monday clip) front-and-center, flanked by Wednesday & HungryGen
   const [position, setPosition] = useState(1);
   const [isDragging, setIsDragging] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   // References for drag calculation & spring animation
   const containerRef = useRef<HTMLDivElement>(null);
@@ -215,7 +216,7 @@ export default function CylinderPhoneCarousel() {
                 onClick={() => handleCardClick(idx)}
                 aria-label={`${t.mockup.goToPhone}: ${phone.category} · ${phone.badge}`}
                 aria-pressed={isCenter}
-                className={`pointer-events-auto absolute w-[166px] sm:w-[190px] aspect-[251/490] rounded-[28px] overflow-hidden p-0 border-0 bg-transparent transition-shadow cursor-pointer ${
+                className={`pointer-events-auto absolute w-[166px] sm:w-[190px] aspect-[9/16] rounded-[28px] overflow-hidden p-0 border-[4px] border-charcoal bg-obsidian transition-shadow cursor-pointer ${
                   isCenter
                     ? "shadow-2xl ring-2 ring-brass/80"
                     : "shadow-md hover:brightness-105"
@@ -229,19 +230,59 @@ export default function CylinderPhoneCarousel() {
                   WebkitBackfaceVisibility: "hidden",
                 }}
               >
-                <img
-                  src={phone.image}
-                  alt={`${phone.category} · ${phone.title}`}
-                  width={251}
-                  height={490}
-                  fetchPriority={idx === 1 ? "high" : "auto"}
-                  draggable={false}
-                  className="w-full h-full object-cover select-none pointer-events-none"
+                {/* Subtle phone Dynamic Island pill */}
+                <span
+                  className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-20 w-12 h-2.5 rounded-full bg-charcoal/90 border border-white/10"
+                  aria-hidden="true"
                 />
+
+                {isCenter && phone.video ? (
+                  <video
+                    key={phone.video}
+                    src={phone.video}
+                    poster={phone.image}
+                    autoPlay
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                ) : (
+                  <img
+                    src={phone.image}
+                    alt={`${phone.category} · ${phone.title}`}
+                    width={480}
+                    height={854}
+                    fetchPriority={idx === 1 ? "high" : "auto"}
+                    draggable={false}
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                )}
               </button>
             );
           })}
         </div>
+
+        {/* Sound toggle for the active center video */}
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (!hasInteracted) setHasInteracted(true);
+            setIsMuted((m) => !m);
+          }}
+          aria-label={isMuted ? "Unmute sermon clip" : "Mute sermon clip"}
+          aria-pressed={!isMuted}
+          className="absolute bottom-3 right-3 z-40 w-11 h-11 rounded-full bg-charcoal/85 hover:bg-charcoal text-white border border-white/20 shadow-lg flex items-center justify-center cursor-pointer transition-colors"
+        >
+          {isMuted ? (
+            <VolumeX className="w-4 h-4" aria-hidden="true" />
+          ) : (
+            <Volume2 className="w-4 h-4 text-brass" aria-hidden="true" />
+          )}
+        </button>
       </div>
 
       {/* ── Bottom Controls & Category Navigation Bar (44x44px touch targets per R-03) ── */}
